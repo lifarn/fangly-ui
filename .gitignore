@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.fangly-examples/
+*.tgz
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+pnpm-debug.log*
+.pnpm-debug.log*

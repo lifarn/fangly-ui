@@ -1,0 +1,82 @@
+{
+  "name": "@lifarn/fangly-ui",
+  "version": "1.0.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src/theme.css",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./theme.css": "./src/theme.css",
+    "./controls/*": {
+      "types": "./dist/controls/*.d.ts",
+      "import": "./dist/controls/*.js"
+    },
+    "./navigation/*": {
+      "types": "./dist/navigation/*.d.ts",
+      "import": "./dist/navigation/*.js"
+    },
+    "./display/*": {
+      "types": "./dist/display/*.d.ts",
+      "import": "./dist/display/*.js"
+    },
+    "./feedback": {
+      "types": "./dist/types/feedback.d.ts",
+      "import": "./dist/feedback.js"
+    },
+    "./resolver": {
+      "types": "./dist/types/resolver.d.ts",
+      "import": "./dist/resolver.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.json --declaration --emitDeclarationOnly --outDir dist/types && node scripts/prepare-declarations.mjs",
+    "prepack": "npm run build",
+    "pack:npm": "npm pack",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck",
+    "prepare": "husky",
+    "lint:staged": "lint-staged && pnpm run typecheck",
+    "test:package": "npm run build && node --test tests/package.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs",
+    "test:consumer": "node tests/consumer-matrix.mjs"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.8",
+    "@commitlint/cli": "20.5.0",
+    "@commitlint/config-conventional": "20.5.0",
+    "@vitejs/plugin-vue": "6.1.1",
+    "husky": "9.1.7",
+    "lint-staged": "16.4.0",
+    "playwright-core": "1.65.2",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vue": "3.5.0",
+    "vue-tsc": "3.4.0"
+  },
+  "dependencies": {
+    "highlight.js": "11.11.1"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "packageManager": "pnpm@9.15.2"
+}

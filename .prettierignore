@@ -1,0 +1,8 @@
+**/node_modules/
+**/dist/
+**/.fangly-examples/
+**/design/
+**/public/
+**/*.tgz
+**/*.tsbuildinfo
+pnpm-lock.yaml

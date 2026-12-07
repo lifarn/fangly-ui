@@ -1,0 +1,585 @@
+.fl-button,
+.fl-text-control,
+.fl-input-shell,
+.fl-picker-trigger,
+.fl-calendar-nav {
+  box-sizing: border-box;
+  color: var(--fl-ink);
+  background: var(--fl-control);
+  border: 1px solid var(--fl-line);
+  border-radius: 6px;
+  font: inherit;
+}
+.fl-button,
+.fl-calendar-nav,
+.fl-picker-trigger,
+.fl-swatch {
+  cursor: pointer;
+}
+.fl-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  vertical-align: middle;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 36px;
+  line-height: 1.45;
+}
+.fl-button[data-variant='primary'] {
+  background: var(--fl-action);
+  color: var(--fl-on-action);
+  border-color: var(--fl-action);
+  --fl-btn-hover: var(--fl-button-primary-hover);
+  --fl-btn-hover-ink: var(--fl-on-action);
+}
+.fl-button[data-variant='soft'] {
+  background: var(--fl-soft);
+  border-color: transparent;
+  --fl-btn-hover: var(--fl-button-soft-hover);
+}
+.fl-button[data-variant='text'] {
+  background: transparent;
+  border-color: transparent;
+  --fl-btn-hover: transparent;
+}
+.fl-button:is([data-variant='outline'], [data-variant='dashed']) {
+  background: transparent;
+  border-color: var(--fl-strong-line);
+}
+.fl-button[data-variant='dashed'] {
+  border-style: dashed;
+}
+.fl-button[data-tone] {
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+  padding-inline: 15px;
+  box-shadow: 0 1px 2px #00000009;
+  font-weight: 550;
+}
+.fl-button[data-tone='info'] {
+  color: var(--fl-info-ink);
+  background: var(--fl-info-bg);
+  --fl-btn-hover: var(--fl-button-info-hover);
+  --fl-btn-hover-ink: var(--fl-info-ink);
+}
+.fl-button[data-tone='success'] {
+  color: var(--fl-good-ink);
+  background: var(--fl-good-bg);
+  --fl-btn-hover: var(--fl-button-good-hover);
+  --fl-btn-hover-ink: var(--fl-good-ink);
+}
+.fl-button[data-tone='warning'] {
+  color: var(--fl-warn-ink);
+  background: var(--fl-warn-bg);
+  --fl-btn-hover: var(--fl-button-warn-hover);
+  --fl-btn-hover-ink: var(--fl-warn-ink);
+}
+.fl-button[data-tone='danger'] {
+  color: var(--fl-error-ink);
+  background: var(--fl-error-bg);
+  --fl-btn-hover: var(--fl-button-error-hover);
+  --fl-btn-hover-ink: var(--fl-error-ink);
+}
+.fl-button[data-size='tiny'] {
+  min-height: 24px;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+.fl-button[data-size='small'] {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.fl-button[data-size='large'] {
+  min-height: 42px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+.fl-button:is([data-shape='round'], [data-shape='circle']) {
+  border-radius: 99px;
+}
+.fl-button[data-shape='circle'] {
+  aspect-ratio: 1;
+  padding-inline: 0;
+}
+.fl-button-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+.fl-button-group > .fl-button {
+  border-radius: 0;
+}
+.fl-button-group > .fl-button + .fl-button {
+  margin-left: -1px;
+}
+.fl-button-group > .fl-button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.fl-button-group > .fl-button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.fl-button-group > .fl-button[aria-pressed='true'] {
+  background: var(--fl-action);
+  color: var(--fl-on-action);
+}
+.fl-control-spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: fl-control-turn 0.85s linear infinite;
+}
+@keyframes fl-control-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-control-spinner {
+    animation: none;
+  }
+}
+@media (hover: hover) {
+  .fl-button:enabled:hover {
+    background-color: var(--fl-btn-hover, var(--fl-button-hover-bg));
+    color: var(--fl-btn-hover-ink, var(--fl-button-hover-text));
+  }
+  .fl-picker-trigger:enabled:hover,
+  .fl-text-control:enabled:hover,
+  .fl-input-shell:hover {
+    border-color: var(--fl-strong-line);
+  }
+}
+.fl-field,
+.fl-form-fields {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.fl-field {
+  width: 100%;
+  font: inherit;
+  color: var(--fl-ink);
+}
+.fl-field + .fl-field {
+  margin-top: 12px;
+}
+.fl-form-fields > .fl-field + .fl-field,
+.fl-cascade-levels > .fl-field + .fl-field {
+  margin-top: 0;
+}
+.fl-field output,
+.fl-field small,
+.fl-control-hint,
+.fl-transfer legend,
+.fl-choices legend {
+  color: var(--fl-muted);
+}
+.fl-field .fl-field-error {
+  color: var(--fl-error-ink);
+}
+.fl-text-control,
+.fl-input-shell,
+.fl-picker-trigger {
+  min-height: 36px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 12px;
+}
+textarea.fl-text-control {
+  resize: vertical;
+}
+.fl-input-shell,
+.fl-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fl-input-shell {
+  padding-block: 0;
+}
+.fl-input-shell[data-size='small'] {
+  min-height: 30px;
+  font-size: 12px;
+  padding-inline: 8px;
+}
+.fl-input-shell[data-size='large'] {
+  min-height: 42px;
+  font-size: 16px;
+  padding-inline: 16px;
+}
+.fl-input-shell[data-round='true'] {
+  border-radius: 99px;
+}
+.fl-input-shell[data-invalid='true'] {
+  border-color: var(--fl-invalid-line);
+}
+.fl-input-shell:focus-within {
+  outline: 2px solid var(--fl-focus);
+  outline-offset: 2px;
+}
+.fl-input-shell > input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  outline: none;
+  padding: 4px 0;
+  font: inherit;
+}
+.fl-control-link {
+  background: transparent;
+  border: 0;
+  padding: 2px 4px;
+  color: var(--fl-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.fl-control-row,
+.fl-cascade-levels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fl-cascade-levels > .fl-field {
+  flex: 1 1 8em;
+}
+.fl-choices,
+.fl-form-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.fl-choices legend {
+  margin-bottom: 5px;
+  padding: 0;
+}
+.fl-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--fl-ink);
+}
+.fl-choice input,
+.fl-range {
+  accent-color: var(--fl-action);
+}
+.fl-choice input {
+  margin: 0;
+}
+.fl-choice:has(:disabled),
+.fl-rating:disabled label {
+  cursor: default;
+}
+.fl-choices:disabled,
+.fl-button:disabled,
+.fl-field :disabled,
+.fl-picker-trigger:disabled,
+.fl-choice:has(:disabled),
+.fl-transfer fieldset:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.fl-choices:disabled .fl-choice,
+.fl-transfer fieldset:disabled .fl-choice {
+  opacity: 1;
+}
+.fl-radio-segments {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--fl-edge);
+  background: var(--fl-soft);
+  border-radius: 10px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.fl-radio-segments .fl-choice,
+.fl-rating label {
+  position: relative;
+}
+.fl-radio-segments .fl-choice {
+  min-width: 42px;
+  min-height: 30px;
+  padding: 3px 10px;
+  justify-content: center;
+  border-radius: 7px;
+  color: var(--fl-muted);
+}
+.fl-radio-segments input,
+.fl-rating input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+.fl-radio-segments .fl-choice:has(:checked) {
+  color: var(--fl-ink);
+  background: var(--fl-panel);
+  box-shadow: 0 1px 3px #0002;
+  font-weight: 600;
+}
+.fl-switch input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 34px;
+  height: 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--fl-switch-off);
+  cursor: inherit;
+}
+.fl-switch input:checked {
+  background: var(--fl-switch-on);
+}
+.fl-switch input::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 3px;
+  background: white;
+  border-radius: 50%;
+}
+.fl-switch input:checked::before {
+  transform: translateX(14px);
+}
+.fl-range {
+  width: 100%;
+  margin: 3px 0;
+}
+.fl-form {
+  width: 100%;
+}
+.fl-form-fields {
+  gap: 12px;
+}
+.fl-form-fields > .fl-button,
+.fl-self-start {
+  justify-self: start;
+}
+.fl-picker-trigger {
+  justify-content: space-between;
+  text-align: start;
+}
+.fl-picker-trigger span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fl-caret {
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-2px) rotate(45deg);
+}
+.fl-calendar-icon {
+  width: 14px;
+  height: 13px;
+  border: 1.5px solid currentColor;
+  border-top-width: 4px;
+  border-radius: 3px;
+}
+.fl-field-popup {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px;
+  max-height: min(350px, 85dvh);
+  overflow-y: auto;
+  background: var(--fl-panel);
+  color: var(--fl-ink);
+  border: 1px solid var(--fl-line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #0002;
+}
+.fl-option,
+.fl-calendar-grid button,
+.fl-calendar-foot button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: inherit;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.fl-option {
+  display: block;
+  width: 100%;
+  text-align: start;
+}
+.fl-option-group {
+  display: block;
+  padding: 5px 8px;
+}
+.fl-option[aria-selected='true'],
+.fl-calendar-grid button[aria-pressed='true'] {
+  background: var(--fl-action);
+  color: var(--fl-on-action);
+}
+.fl-option:not([aria-selected='true']):enabled:hover,
+.fl-calendar-grid button:not([aria-pressed='true']):enabled:hover,
+.fl-calendar-foot button:enabled:hover {
+  background: var(--fl-hover);
+}
+.fl-calendar-head,
+.fl-calendar-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+}
+.fl-calendar-nav {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  font: 20px/1 sans-serif;
+}
+.fl-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 2px;
+  padding: 4px;
+}
+.fl-calendar-grid[data-months='true'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fl-calendar-grid button {
+  padding: 4px 0;
+}
+.fl-calendar-foot {
+  border-top: 1px solid var(--fl-edge);
+}
+.fl-rating label {
+  display: inline-block;
+  cursor: pointer;
+  color: var(--fl-strong-line);
+  font-size: 23px;
+  line-height: 1.3;
+  padding: 0 2px;
+}
+.fl-rating label[data-filled='true'] {
+  color: var(--fl-ink);
+}
+.fl-color {
+  box-sizing: border-box;
+  width: 100%;
+  height: 38px;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--fl-line);
+  background: var(--fl-control);
+  cursor: pointer;
+}
+.fl-swatch {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--fl-line);
+  border-radius: 50%;
+}
+.fl-swatch[aria-pressed='true'] {
+  outline: 2px solid var(--fl-focus);
+  outline-offset: 2px;
+}
+.fl-edit-tag {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  border-radius: 5px;
+  background: var(--fl-soft);
+  padding: 3px 8px;
+}
+.fl-edit-tag button {
+  display: inline-grid;
+  place-items: center;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0 3px;
+  cursor: pointer;
+}
+.fl-repeat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fl-repeat-row > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.fl-repeat-row > label > span {
+  flex: none;
+}
+.fl-transfer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+.fl-transfer fieldset {
+  box-sizing: border-box;
+  height: 132px;
+  overflow: auto;
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--fl-edge);
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+.fl-transfer .fl-choice {
+  display: flex;
+  margin-bottom: 4px;
+}
+.fl-transfer-actions {
+  display: grid;
+  gap: 6px;
+}
+.fl-transfer-actions button {
+  width: 28px;
+  min-height: 28px;
+  height: 28px;
+  padding: 0;
+  font: 20px/1 sans-serif;
+}
+.fl-button:focus-visible,
+.fl-choice input:focus-visible,
+.fl-field :is(button, input, textarea, select):focus-visible,
+.fl-radio-segments .fl-choice:has(:focus-visible),
+.fl-rating label:has(:focus-visible) {
+  outline: 2px solid var(--fl-focus);
+  outline-offset: 2px;
+}
+.fl-field .fl-input-shell input:focus-visible {
+  outline: none;
+}
+@media (forced-colors: active) {
+  .fl-radio-segments .fl-choice:has(:checked),
+  .fl-rating label[data-filled='true'] {
+    outline: 1px solid Highlight;
+  }
+  .fl-switch input {
+    appearance: auto;
+  }
+}
